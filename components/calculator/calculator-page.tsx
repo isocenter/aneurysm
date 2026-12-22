@@ -8,6 +8,7 @@ import { calculateUiatsScores } from "@/lib/uiats"
 import type { FormFieldId, FormState } from "@/lib/types"
 
 import { Questionnaire } from "./questionnaire"
+import { ReportSection } from "./report-section"
 import { ScoreSummary } from "./score-summary"
 
 export default function CalculatorPage() {
@@ -137,6 +138,8 @@ export default function CalculatorPage() {
             />
           </section>
         </div>
+
+        <ReportSection formState={formState} />
       </div>
 
       {!resultsVisible && (

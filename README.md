@@ -21,6 +21,7 @@ The calculator is intended for education and research—not as a substitute for 
 - **Radix UI** primitives provide accessible form controls, with **Tailwind CSS** for styling.
 - `lib/form.ts` defines the calculator fields and options.
 - `lib/uiats.ts` and `lib/phases.ts` contain the separate scoring implementations.
+- `lib/report.ts` generates the copyable report text in German and English.
 - `lib/*.test.ts` contains unit tests for the score calculations.
 - No backend, database, authentication, or external data service; inputs remain in the browser and are not persisted.
 
