@@ -16,7 +16,7 @@ export function ReportSection({ formState }: { formState: FormState }) {
     <section className="mx-auto mt-8 max-w-[1200px] px-4 sm:px-8">
       <h2 className="mb-1 text-xl font-bold">Report text</h2>
       <p className="mb-4 text-sm text-muted-foreground">
-        Unchecked items count as absent. UIATS applies to saccular aneurysms
+        Unchecked boxes count as absent. UIATS applies to saccular aneurysms
         only. Check the text before using it in a report.
       </p>
       <div className="grid gap-4 lg:grid-cols-2">
@@ -70,7 +70,11 @@ function ReportCard({ language, label, report }: ReportCardProps) {
           type="button"
           onClick={handleCopy}
           disabled={!report}
-          aria-label={`Copy ${label} report text`}
+          aria-label={
+            status?.copied
+              ? `Copied ${label} report text`
+              : `Copy ${label} report text`
+          }
           className="inline-flex cursor-pointer items-center gap-2 rounded-md border px-3 py-1.5 text-sm font-medium transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50"
         >
           {status?.copied ? (
@@ -92,8 +96,10 @@ function ReportCard({ language, label, report }: ReportCardProps) {
         </p>
       )}
       <p role="status" className="mt-2 text-sm text-muted-foreground empty:hidden">
-        {status && !status.copied
-          ? "Copying failed. The text is selected; press Ctrl/Cmd+C."
+        {status
+          ? status.copied
+            ? `${label} report text copied to clipboard.`
+            : "Copying failed. The text is selected; copy it manually."
           : ""}
       </p>
     </div>
